@@ -28,7 +28,7 @@ themeArrows()
 
   # {{{ Fetch info for the `isSSH` prompt segment
   if isSSH
-  then syms[ssh]="$char[ssh] "
+  then syms[ssh]="$F[ylw]$char[ssh]$F[wht] "
   fi
   # }}}
 
@@ -78,7 +78,6 @@ themeArrows()
     # }}}
 
     # {{{ Fetch info for the `git` prompt segment
-
     if isGit
     then
       getGitBranch

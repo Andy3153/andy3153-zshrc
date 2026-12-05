@@ -89,7 +89,7 @@ declare -A char=(
   host_sparkle ""
   nix          " "
   root         "󰓠 "
-  ssh          " "
+  ssh          ""
   time         " "
 )
 # }}}
