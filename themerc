@@ -20,15 +20,26 @@
 
 themeArrows()
 {
+  # {{{ Fetch info for the `isSSH` prompt segment
+  if isSSH
+  then syms[ssh]="$char[ssh] "
+  fi
+  # }}}
+
   # {{{ Fetch info for the `isRoot` prompt segment
   if isRoot
   then syms[root]="$char[root] "
   fi
   # }}}
 
-  # {{{ Fetch info for the `isSSH` prompt segment
-  if isSSH
-  then syms[ssh]="$F[ylw]$char[ssh]$F[wht] "
+  # {{{ Fetch info for the `user` prompt segment
+  if
+    [[
+      "${USER}" == "andy3153" ||
+      "${USER}" == "root" # i mean what if someone uses another username for uid 0, i wanna see it if it ever happens
+    ]]
+  then syms[user]=""
+  else syms[user]="%n@"
   fi
   # }}}
 
@@ -41,13 +52,6 @@ themeArrows()
     ]]
   then syms[host]="$char[host_$(hostname)]"
   else syms[host]="$(hostname)"
-  fi
-  # }}}
-
-  # {{{ Fetch info for the `user` prompt segment
-  if [[ "${USER}" == "andy3153" ]]
-  then syms[user]=""
-  else syms[user]="%n@"
   fi
   # }}}
 
@@ -102,8 +106,8 @@ themeArrows()
   PE=(
     delimiterL  "$char[circleL]"
     delimiterR  "$char[circleR]"
-    isRoot      "$syms[root]"
-    isSSH       "$syms[ssh]"
+    isSSH       "$F[ylw]$syms[ssh]$F[wht]"
+    isRoot      "$F[red]$syms[root]$F[wht]"
     username    "$syms[user]$syms[host]"
     indicator   "$F[bblk]$K[bwht]$char[arrowR]$F[bwht]$K[wht]$char[arrowR]$F[wht]%k$char[arrowR]%f%k "
     folder      "$F[bwht]$char[arrowL]$F[blk]$K[bwht] $char[folder] %(5~|%-1~/$char[dots]/%2~|%4~) %f%k"
@@ -112,7 +116,7 @@ themeArrows()
   # }}}
 
   # {{{ Arrange prompt elements in the prompts
-  PROMPT='$F[blk]$PE[delimiterL]$F[wht]$K[blk]$PE[isSSH]$PE[isRoot]$PE[isNixShell]$PE[username] $PE[git]$PE[indicator]%f%k'
+  PROMPT='$F[blk]$PE[delimiterL]$F[wht]$K[blk]$PE[isSSH]$PE[isNixShell]$PE[isRoot]$PE[username] $PE[git]$PE[indicator]%f%k'
   RPROMPT='$PE[folder]$PE[errorCode]$PE[elapsedTime]$F[blk]$PE[delimiterR]%f%k'
   # }}}
 }
