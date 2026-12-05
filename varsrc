@@ -7,9 +7,10 @@
 # {{{ Theming
 # {{{ Fallback values
 declare -A syms=(
+  host ""
   root ""
   ssh  ""
-  host ""
+  user ""
 )
 
 declare -A col=(

@@ -44,6 +44,13 @@ themeArrows()
   fi
   # }}}
 
+  # {{{ Fetch info for the `user` prompt segment
+  if [[ "${USER}" == "andy3153" ]]
+  then syms[user]=""
+  else syms[user]="%n@"
+  fi
+  # }}}
+
   # Run before running a command
   preexec()
   {
@@ -91,7 +98,7 @@ themeArrows()
     delimiterR  "$char[circleR]"
     isRoot      "$syms[root]"
     isSSH       "$syms[ssh]"
-    username    "%n@$syms[host]"
+    username    "$syms[user]$syms[host]"
     indicator   "$F[bblk]$K[bwht]$char[arrowR]$F[bwht]$K[wht]$char[arrowR]$F[wht]%k$char[arrowR]%f%k "
     folder      "$F[bwht]$char[arrowL]$F[blk]$K[bwht] $char[folder] %(5~|%-1~/$char[dots]/%2~|%4~) %f%k"
     errorCode   "$F[bblk]$K[bwht]$char[arrowL]$F[wht]$K[bblk]%(?.. $char[error] %?%  )%f%k"
