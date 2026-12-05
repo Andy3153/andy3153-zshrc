@@ -76,7 +76,7 @@ themeArrows()
 
     # {{{ Fetch info for the `isNixShell` prompt segment
     if isNixShell
-    then PE[isNixShell]="$char[nix] "
+    then PE[isNixShell]="$F[blu]$char[nix]$F[wht] "
     else PE[isNixShell]=""
     fi
     # }}}
