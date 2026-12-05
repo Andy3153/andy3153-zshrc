@@ -7,16 +7,17 @@
 # {{{ Theming
 # {{{ Fallback values
 declare -A syms=(
-  root        ""
-  ssh         ""
+  root ""
+  ssh  ""
+  host ""
 )
 
 declare -A col=(
-  gitStatus   ""
+  gitStatus ""
 )
 
 declare -A git=(
-  branch      ""
+  branch ""
 )
 
 declare -A cmdTime=(
@@ -71,19 +72,22 @@ declare -A K=(
 
 # {{{ Special characters
 declare -A char=(
-  arrowL      ""
-  arrowR      ""
-  circleL     ""
-  circleR     ""
-  dots        "…"
-  error       " "
-  file        " "
-  folder      " "
-  git         ""
-  nix         " "
-  root        "󰓠 "
-  ssh         " "
-  time        " "
+  arrowL       ""
+  arrowR       ""
+  circleL      ""
+  circleR      ""
+  dots         "…"
+  error        " "
+  file         " "
+  folder       " "
+  git          ""
+  host_fidget  "󰶘"
+  host_helix   "󰥛"
+  host_sparkle ""
+  nix          " "
+  root         "󰓠 "
+  ssh          " "
+  time         " "
 )
 # }}}
 # }}}
