@@ -73,6 +73,13 @@ isGitTreeClean()
 }
 # }}}
 
+# {{{ Check if Git branch is up to date with remote
+isGitBranchUpToDate()
+{
+  return "$(git rev-list --count @{u}..HEAD 2>/dev/null)"
+}
+# }}}
+
 # {{{ Get Git branch name
 getGitBranch()
 {

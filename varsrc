@@ -18,7 +18,8 @@ declare -A col=(
 )
 
 declare -A git=(
-  branch ""
+  branch      ""
+  branchAhead ""
 )
 
 declare -A cmdTime=(
@@ -82,6 +83,7 @@ declare -A char=(
   file         " "
   folder       " "
   git          ""
+  gitAhead     "󱦲"
   host_fidget  "󰶘"
   host_helix   "󰥛"
   host_sparkle ""

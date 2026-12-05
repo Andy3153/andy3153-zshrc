@@ -78,15 +78,22 @@ themeArrows()
     # }}}
 
     # {{{ Fetch info for the `git` prompt segment
-    getGitBranch
-
-    if isGitTreeClean
-    then col[gitStatus]="grn"
-    else col[gitStatus]="ylw"
-    fi
 
     if isGit
-    then PE[git]="$K[$col[gitStatus]]$F[blk]$char[arrowR] $char[git] $git[branch] $K[bblk]$F[$col[gitStatus]]$char[arrowR]%f"
+    then
+      getGitBranch
+
+      if isGitTreeClean
+      then col[gitStatus]="grn"
+      else col[gitStatus]="ylw"
+      fi
+
+      if isGitBranchUpToDate
+      then git[branchAhead]=""
+      else git[branchAhead]="$char[gitAhead]"
+      fi
+
+      PE[git]="$K[$col[gitStatus]]$F[blk]$char[arrowR] $char[git]$git[branchAhead] $git[branch] $K[bblk]$F[$col[gitStatus]]$char[arrowR]%f"
     else PE[git]="$F[blk]$K[bblk]$char[arrowR]%k"
     fi
     # }}}
