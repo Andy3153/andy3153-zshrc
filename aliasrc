@@ -206,31 +206,38 @@ alias pc="podman compose"
 # }}}
 
 # {{{ Enter XDG user directories and my homedirs
+alias cdconf="cd ${XDG_CONFIG_HOME}"
 alias cddesk="cd ${XDG_DESKTOP_DIR}"
 alias cddoc="cd ${XDG_DOCUMENTS_DIR}"
 alias cddown="cd ${XDG_DOWNLOAD_DIR}"
+alias cdlocal="cd ${XDG_DATA_HOME}"
+alias cdlocalb="cd ${XDG_DATA_HOME}/bin"
+alias cdlocals="cd ${XDG_DATA_HOME}/share"
 alias cdmus="cd ${XDG_MUSIC_DIR}"
 alias cdpic="cd ${XDG_PICTURES_DIR}"
 alias cdsrc="cd ${XDG_PROJECTS_DIR}"
 alias cdvid="cd ${XDG_VIDEOS_DIR}"
 
-alias cdiso="cd ${XDG_DOWNLOAD_DIR}/iso"
-alias cdtorr="cd ${XDG_DOWNLOAD_DIR}/torrents"
 alias cdetc="cd ${HOME}/etc"
 alias cdgame="cd ${HOME}/games"
+alias cdiso="cd ${XDG_DOWNLOAD_DIR}/iso"
 alias cdprog="cd ${HOME}/progs"
+alias cdtorr="cd ${XDG_DOWNLOAD_DIR}/torrents"
 # }}}
 
-# {{{ Enter dotfile directories
-alias cdzsh="cd $HOME/src/sh/andy3153-zshrc/"
-alias cdnvim="cd $HOME/src/nvim/andy3153-init.lua/"
-alias cdhypr="cd $HOME/src/hyprland/hyprland-rice/"
-alias cdhyprc="cd $HOME/src/hyprland/hyprland-rice/dotconfig"
-alias cdhyprl="cd $HOME/src/hyprland/hyprland-rice/dotlocal"
-alias cdnix="cd $HOME/src/nix/nixos-rice/"
-alias cdnixmpkg="cd $HOME/src/nix/my-nixpkgs/"
-alias cdnixhw="cd $HOME/src/nix/nixos-hardware/"
-alias cdnixpkg="cd $HOME/src/nix/nixpkgs/"
+# {{{ Enter repo directories
+alias cdbios="cd ${XDG_PROJECTS_DIR}/docker/libreboot"
+alias cdcv="cd ${XDG_DOCUMENTS_DIR}/personal/cv"
+alias cddocker="cd ${XDG_PROJECTS_DIR}/docker"
+alias cdhypr="cd ${XDG_PROJECTS_DIR}/hyprland/hyprland-rice"
+alias cdhyprc="cd ${XDG_PROJECTS_DIR}/hyprland/hyprland-rice/dotconfig"
+alias cdhyprl="cd ${XDG_PROJECTS_DIR}/hyprland/hyprland-rice/dotlocal"
+alias cdnix="cd ${XDG_PROJECTS_DIR}/nix/nixos-rice"
+alias cdnixhw="cd ${XDG_PROJECTS_DIR}/nix/nixos-hardware"
+alias cdnixmpkg="cd ${XDG_PROJECTS_DIR}/nix/my-nixpkgs"
+alias cdnixpkg="cd ${XDG_PROJECTS_DIR}/nix/nixpkgs"
+alias cdnvim="cd ${XDG_PROJECTS_DIR}/nvim/andy3153-init.lua"
+alias cdzsh="cd ${XDG_PROJECTS_DIR}/sh/andy3153-zshrc"
 # }}}
 
 # {{{ lsblk
